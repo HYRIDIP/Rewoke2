@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сканер QR - PowerBank Rent</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигация -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class='bx bx-battery-charging'></i>
+                <span>PowerRent</span>
+            </div>
+            <div class="nav-actions">
+                <div id="userSection" class="hidden">
+                    <span id="userName" class="mr-2"></span>
+                    <span id="userBalance" class="balance-badge"></span>
+                    <button id="logoutBtn" class="btn btn-outline ml-2">Выйти</button>
+                </div>
+                <div id="authSection">
+                    <button onclick="location.href='login.html'" class="btn btn-outline">Вход</button>
+                    <button onclick="location.href='register.html'" class="btn btn-primary">Регистрация</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Нижняя навигация -->
+        <nav class="bottom-nav">
+            <button class="nav-link" data-page="profile">
+                <i class='bx bx-user'></i>
+            </button>
+            <button class="nav-link" data-page="map">
+                <i class='bx bx-map'></i>
+            </button>
+            <button class="nav-link active" data-page="scanner">
+                <i class='bx bx-qr-scan'></i>
+            </button>
+        </nav>
+
+        <!-- Контент сканера -->
+        <div class="scanner-page">
+            <h2>Сканирование QR-кода</h2>
+            <p class="scanner-description">
+                Наведите камеру на QR-код станции или введите код вручную
+            </p>
+
+            <div class="scanner-container">
+                <div id="qr-reader"></div>
+                <div class="scanner-overlay">
+                    <div class="scanner-line"></div>
+                </div>
+            </div>
+
+            <div class="manual-input">
+                <h3>Или введите код вручную</h3>
+                <div class="input-group">
+                    <input type="text" id="stationCode" placeholder="Код станции" maxlength="20">
+                    <button id="manualSubmit" class="btn btn-primary">Перейти</button>
+                </div>
+            </div>
+
+            <div class="scanner-help">
+                <h4>Как использовать:</h4>
+                <ul>
+                    <li>Разрешите доступ к камере</li>
+                    <li>Наведите камеру на QR-код станции</li>
+                    <li>Дождитесь автоматического распознавания</li>
+                    <li>Или введите код станции вручную</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/scanner.js"></script>
+</body>
+</html>

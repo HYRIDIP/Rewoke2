@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль - PowerBank Rent</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Навигация -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class='bx bx-battery-charging'></i>
+                <span>PowerRent</span>
+            </div>
+            <div class="nav-actions">
+                <div id="userSection" class="hidden">
+                    <span id="userName" class="mr-2"></span>
+                    <span id="userBalance" class="balance-badge"></span>
+                    <button id="logoutBtn" class="btn btn-outline ml-2">Выйти</button>
+                </div>
+                <div id="authSection">
+                    <button onclick="location.href='login.html'" class="btn btn-outline">Вход</button>
+                    <button onclick="location.href='register.html'" class="btn btn-primary">Регистрация</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Нижняя навигация -->
+        <nav class="bottom-nav">
+            <button class="nav-link" data-page="profile">
+                <i class='bx bx-user'></i>
+            </button>
+            <button class="nav-link" data-page="map">
+                <i class='bx bx-map'></i>
+            </button>
+            <button class="nav-link" data-page="scanner">
+                <i class='bx bx-qr-scan'></i>
+            </button>
+        </nav>
+
+        <!-- Контент профиля -->
+        <div class="profile-page">
+            <h2>Личный кабинет</h2>
+            
+            <!-- Баланс и депозит -->
+            <div class="balance-info">
+                <h3>Баланс</h3>
+                <div class="balance-amount" id="currentBalance">0₽</div>
+                <div class="deposit-amount">Депозит: <span id="currentDeposit">0₽</span></div>
+            </div>
+
+            <!-- Текущая аренда -->
+            <div class="current-rent" id="currentRentSection" style="display: none;">
+                <h3>Текущая аренда</h3>
+                <div class="rent-card">
+                    <div class="rent-info">
+                        <p>PowerBank: <strong id="rentPowerbankId"></strong></p>
+                        <p>Станция: <strong id="rentStationName"></strong></p>
+                        <p>Начало: <strong id="rentStartTime"></strong></p>
+                        <p>Прошло: <strong id="rentDuration">0</strong> минут</p>
+                    </div>
+                    <button id="returnBtn" class="btn btn-success">Вернуть</button>
+                </div>
+            </div>
+
+            <!-- Действия -->
+            <div class="actions-grid">
+                <button class="action-btn" onclick="toggleCardBinding()">
+                    <i class='bx bx-credit-card'></i>
+                    <span id="cardStatusText">Привязать карту</span>
+                </button>
+
+                <button class="action-btn" onclick="showTopupModal()">
+                    <i class='bx bx-wallet'></i>
+                    <span>Пополнить баланс</span>
+                </button>
+
+                <button class="action-btn" onclick="showDepositModal()">
+                    <i class='bx bx-money'></i>
+                    <span>Внести депозит</span>
+                </button>
+            </div>
+
+            <!-- История транзакций -->
+            <div class="transactions-section">
+                <h3>История операций</h3>
+                <div id="transactionsList" class="transactions-list">
+                    <!-- Транзакции будут загружены здесь -->
+                </div>
+                <button id="loadMoreBtn" class="btn btn-outline">Загрузить еще</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальные окна -->
+    <div id="topupModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Пополнение баланса</h3>
+            <form id="topupForm">
+                <div class="form-group">
+                    <label>Сумма пополнения</label>
+                    <input type="number" min="100" step="100" value="500" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Пополнить</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="depositModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Внесение депозита</h3>
+            <p class="mb-2">Минимальная сумма депозита: 700₽</p>
+            <form id="depositForm">
+                <div class="form-group">
+                    <label>Сумма депозита</label>
+                    <input type="number" min="700" step="100" value="700" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Внести</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
